@@ -1,0 +1,8 @@
+# Empty cross-machine repository register. Add entries for your own machines.
+schema = 1
+
+# [repos.example]
+# path = "github/example"
+# machines = ["laptop"]
+# class = "personal"
+# sync = "manual"
