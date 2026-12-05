@@ -8,7 +8,7 @@ from pathlib import Path
 import socket
 import subprocess
 import tempfile
-import tomllib
+import minitoml
 
 ROOT = Path(os.environ.get("MACH_MF_ROOT", str(Path.home() / "machine-flows")))
 REPORTS = ROOT / "files/project-coordination/reports"
@@ -58,7 +58,7 @@ def main():
         machine = args.machine or os.environ.get("MACH_HOST") or os.environ.get("MACH_MACHINE") or socket.gethostname()
         if not machine or any(c not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-" for c in machine):
             parser.error("machine identity must contain only letters, numbers, hyphens and underscores")
-        config = tomllib.loads((ROOT / "repos/repos.toml").read_text())
+        config = minitoml.loads((ROOT / "repos/repos.toml").read_text())
         repos = [observe(name, cfg) for name, cfg in config.get("repos", {}).items()
                  if machine in cfg.get("machines", []) and cfg.get("path")]
         report = {"schema": 1, "machine": machine, "observed_at": dt.datetime.now(dt.timezone.utc).isoformat(),

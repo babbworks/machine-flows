@@ -11,7 +11,7 @@ import socket
 import subprocess
 import sys
 import tempfile
-import tomllib
+import minitoml
 
 HOME = Path.home()
 ROOT = Path(os.environ.get('MACH_MF_ROOT', str(HOME / 'machine-flows')))
@@ -124,7 +124,7 @@ def main():
             raise ValueError('new worktree path must not exist and must be under ~/work')
         if not re.fullmatch(r'[A-Za-z0-9._-]+--[A-Za-z0-9._-]+', path.name):
             raise ValueError('worktree name must follow <repo>--<slug>')
-        config = tomllib.loads((ROOT / 'repos/repos.toml').read_text())
+        config = minitoml.loads((ROOT / 'repos/repos.toml').read_text())
         repo = config.get('repos', {}).get(args.repo)
         if not repo or identity() not in repo.get('machines', []):
             raise ValueError('repository is not registered for this machine')
